@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="images" href="images/a1.ico">
+
+<!--font awesome cdn link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- custome css file link -->
+    <link rel="stylesheet" href="utsfarhah.css">
+     <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"/>
+</head>
+<body>
+    <!-- SIDEBAR START -->
+<input type="checkbox" id="sidebar-toggle">
+<label for="sidebar-toggle" class="sidebar-btn">
+  <i class="fas fa-bars"></i>
+</label>
+
+<aside class="sidebar">
+  <label for="sidebar-toggle" class="close-btn"><i class="fas fa-times"></i></label>
+  <h2 class="sidebar-title">Menu</h2>
+  <ul>
+    <li><a href="home"><i class="fas fa-house"></i> Home</a></li>
+    <li><a href="login"><i class="fas fa-users"></i> Login</a></li>
+    <li><a href="About.html"><i class="fas fa-info-circle"></i> About</a></li>
+    <li><a href="Gallery.html"><i class="fas fa-qrcode"></i> Gallery</a></li>
+    <li><a href="Shows.html"><i class="fas fa-tv"></i> Shows</a></li>
+    <li><a href="News.html"><i class="fas fa-envelope"></i> News</a></li>
+  </ul>
+</aside>
+
+<!-- SIDEBAR END -->
+
+    <!-- header section starts-->
+     <header>
+        <div id="menu-bar" class="fas fa"></div>
+        
+        <a href="#" class="logo"><span>B</span>roadway</a>
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="Shows.html">Shows</a>
+            <a href="Gallery.html">Gallery</a>
+            <a href="News.html">News</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="icons">
+            <i class="fas fa-search" id="search-btn"></i><i></i></i>
+            <i class="fas fa-user" id="login-btn"></i><i></i></i>
+        </div>
+
+        <form action="" class="search-bar-container">
+            <input type="search" id="search-bar" placeholder="search here...">
+            <label for="search-bar" class="fas fa-search"></label>
+        </form>
+     </header>
+
+   <!-- form login -->
+  <div class="login-form-container">
+    <i class="fas fa-times" id="form-close"></i>
+    <form action="">
+      <h3>Login</h3>
+      <input type="email" class="box" placeholder="Enter your email">
+      <input type="password" class="box" placeholder="Enter your password">
+      <input type="submit" value="Login" class="btn">
+    <form action="">
+    <!--form sign -->
+      <h3>Regist</h3>
+      <input type="email" class="box" placeholder="Enter your email">
+      <input type="username" class="box" placeholder="Enter your username">
+      <input type="make a password" class="box" placeholder="Enter your make a password">
+      <input type="submit" value="Sign Up" class="btn">
+      <form action=""></form>
+    </form>
+  </div>
+  
+
+<!-- home section starts-->
+
+
+<section class="home" id="home">
+    <div class="content">
+        <h3>The leading site for all things Broadway brings you the best perfomances</h3>
+    </head>
+    <body>
+        <marquee direction="right">
+            <h1>✨ On The Scene Photos ⭐️ Broadway Headlines⭐️ Show Tickets✨<h1>
+        </marquee>
+    </body>
+       
+    
+    <a href="discover.html" target="_blank" class="btn">discover more</a>
+
+
+     <!-- Widget Jam Digital -->
+<div id="clock-widget"></div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  const hours = now.getHours().toString().padStart(2, '0');
+  const minutes = now.getMinutes().toString().padStart(2, '0');
+  const seconds = now.getSeconds().toString().padStart(2, '0');
+  document.getElementById('clock-widget').innerHTML = `
+    <h2 style="
+      color: #ffcc00;
+      font-size: 60px;
+      font-weight: bold;
+      text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+      font-family: 'Courier New', monospace;
+      margin-top: 20px;
+    ">
+      🕒 ${hours}:${minutes}:${seconds}
+    </h2>
+  `;
+}
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+
+
+    <div class="controls">
+        <span class="vid-btn active" data-src="https://i.pinimg.com/736x/6e/7b/4c/6e7b4c20afd8771a3960d9e9d0299851.jpg"></span>
+        <span class="vid-btn" data-src="ihttps://i.pinimg.com/1200x/d4/38/fb/d438fba8c31811886016295e0b8162d6.jpg"></span>
+        <span class="vid-btn" data-src="images/https://i.pinimg.com/1200x/19/3e/f5/193ef5d9db936af0d0c91f4edf58f682.jpg"></span><span>
+    </div>
+
+    <div class="video-container">
+        <img src="https://i.pinimg.com/1200x/19/3e/f5/193ef5d9db936af0d0c91f4edf58f682.jpg" 
+        id="video-slider" loop autoplay muted>
+    </div>
+</section>
+
+<!-- home section ends-->
+      
+      </div>
+      </section>
+</body>
+    <div class="footerContainer">
+        <div class="socialIcons">
+            <a href=""><i class="fa-brands fa-facebook"></i><a>
+            <a href=""><i class="fa-brands fa-instagram"></i></a>
+            <a href=""><i class="fa-brands fa-twitter"></i></a>
+            <a href=""><i class="fa-brands fa-youtube"></i></a>
+            <a href=""><i class="fa-brands fa-tiktok"></i></a>
+            <a href=""><i class="fa-brands fa-official website"></i></a>
+        </div>
+        <div class="footerBottom">
+            <p>copyright &copy;2025; Designed by <span class="designer">nuha</span></p>
+    
+    </div>
+
+</html>
+
+<footer>
+   
+</footer>
+
+    <script src="utsfarhah.js" defer></script>  
+
+    <h1 class="credit">created by <span> farha | all rights reserverd</span></h1>
+<section>
+
+</div>
+</body>
+</html>

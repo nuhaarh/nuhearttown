@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="images" href="images/a1.ico">
+    <title>aboout</title>
+<style>
+        .about .heading {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    }
+
+    .about .heading span {
+    background: #ffa500; /* bisa ganti #ffd700 biar kuning */
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    }
+
+    /* Layout utama */
+    .about-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 90%;
+    margin: 0 auto;
+    background: #f9f9f9;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Teks */
+    .about-text {
+    flex: 1 1 45%;
+    color: #333;
+    font-size: 17px;
+    line-height: 1.6;
+    }
+
+    .about-text h2 {
+    margin-top: 20px;
+    color: #d17e00;
+    }
+
+    .about-text .contact {
+    margin-top: 10px;
+    font-style: italic;
+    }
+
+    /* Tombol */
+    .about-text .read-more {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #d17e00;
+    color: #fff;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+    }
+
+    .about-text .read-more:hover {
+    background-color: #ffa500;
+    }
+
+    /* Gambar */
+    .about-image {
+    flex: 1 1 45%;
+    text-align: center;
+    }
+
+    .about-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+    transition: 0.5s ease;
+    }
+
+    .about-image img:hover {
+    transform: scale(1.05);
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-text, .about-image {
+        flex: 1 1 100%;
+    }
+    .about-text h2 {
+        margin-top: 30px;
+    }
+    }
+</style>
+</head>
+<body>
+    <section class="about" id="about">
+  <h1 class="heading">
+    <span>A</span>
+    <span>b</span>
+    <span>o</span>
+    <span>u</span>
+    <span>t</span>
+  </h1>
+
+  <div class="about-container">
+    <div class="about-text">
+      <p>
+        Broadway is generally a relaxed experience that is for everyone.
+        Don't worry too much about what to do, what to wear, and when to clap –
+        the most important thing is that you enjoy the show. To be specific,
+        Broadway is the oldest north-south thoroughfare in New York City.
+        Where Broadway winds through Times Square in Midtown Manhattan is
+        considered the Broadway Theater District. The term Broadway has become
+        shorthand for it.
+      </p>
+
+      <p class="contact">
+        <strong>Contact Us:</strong><br>
+        Call us at <b>1.800.BROADWAY</b><br>
+        729 7th Avenue, 6th Floor<br>
+        New York, NY 10019
+      </p>
+
+      <h2>Fun Facts</h2>
+      <p>
+        Technically, a Broadway show is simply one that has played performances
+        at a Broadway theater. In order to be considered a Broadway theater,
+        there must be 500 or more seats. There are currently 41 theaters in
+        New York City that qualify as Broadway theaters. The smallest Broadway
+        theater is the Hayes Theatre with 597 seats and the largest is the
+        Gershwin Theatre with 1,933 seats. When a show like Hamilton hit peak
+        demand, eight performances a week weren’t nearly enough to satisfy the
+        demand.
+      </p>
+
+      <a href="#" class="read-more">Read More</a>
+    </div>
+
+    <div class="about-image">
+      <img src="https://i.pinimg.com/736x/a1/99/77/a19977fea78b0a155be854166d5fb706.jpg" alt="Broadway Street">
+    </div>
+  </div>
+</section>
+<!--about section ends-->
+
+</div>
+</html>

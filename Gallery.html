@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="images" href="images/a1.ico">
+    <title>Gallery</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;600;700&display=swap');
+
+    :root {
+      --yellow: #f6c049;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Nunito", sans-serif;
+    }
+
+    section {
+      padding: 2rem 9%;
+    }
+
+    .heading {
+      text-align: center;
+      padding: 2.5rem 0;
+    }
+
+    .heading span {
+      font-size: 3.5rem;
+      background: rgba(255, 155, 0, 2);
+      color: var(--yellow);
+      border-radius: .5rem;
+      padding: .2rem 1rem;
+    }
+
+    .Gallery {
+      padding: 60px 8%;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .Gallery .heading {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .Gallery .heading span {
+      background: #ffa500;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .Gallery .box-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 0 2rem;
+    }
+
+    .Gallery .box-container .box {
+      position: relative;
+      overflow: hidden;
+      border-radius: .5rem;
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, .2);
+      border: .5rem solid #fff;
+    }
+
+    .Gallery .box-container .box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+
+    .Gallery .box-container .box:hover img {
+      transform: scale(1.1);
+    }
+
+    .Gallery .box-container .content {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      transition: all 0.4s ease;
+    }
+
+    .Gallery .box-container .box:hover .content {
+      bottom: 0;
+    }
+
+    .Gallery .box-container .content h3 {
+      color: #ffd700;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .Gallery .box-container .content p {
+      font-size: 1rem;
+      color: #f0f0f0;
+      line-height: 1.4;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--yellow);
+      color: #000;
+      padding: .8rem 3rem;
+      border: .2rem solid var(--yellow);
+      cursor: pointer;
+      font-size: 1.4rem;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, .2);
+      color: var(--yellow);
+    }
+
+    /* POPUP */
+    .image-popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .image-popup.active {
+      display: flex;
+    }
+
+    .popup-box {
+      background: #fff;
+      color: #333;
+      padding: 2rem;
+      border-radius: 1rem;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .popup-box img {
+      width: 100%;
+      border-radius: .5rem;
+      margin-bottom: 1rem;
+    }
+
+    #popup-close {
+      position: absolute;
+      top: 10px; right: 10px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #333;
+      font-weight: bold;
+    }
+  </style>
+</head>
+    <section class="Gallery" id="Gallery">
+  <h1 class="heading">
+    <span>G</span>
+    <span>a</span>
+    <span>l</span>
+    <span>l</span>
+    <span>e</span>
+    <span>r</span>
+    <span>y</span>
+  </h1>
+
+  <div class="box-container">
+    <div class="box">
+      <img src="https://i.pinimg.com/736x/78/4f/8b/784f8b4e1de518928da8d79b6ccd3851.jpg" alt="Mamma Mia">
+      <div class="content">
+        <h3>Mamma Mia</h3>
+        <p>TThe musical's title is taken from the group's 1975 chart-topper "Mamma Mia". </p>
+        <a href="#" class="btn see-more" data-title="Mamma Mia" data-desc="Ulvaeus and Andersson were involved in the development of the show from the beginning, while singer Anni-Frid Lyngstad was involved financially in the production and also appeared at many of the premieres around the world. The musical's title is taken from the group's 1975 chart-topper Mamma Mia Ulvaeus and Andersson were involved in the development of the show from the beginning, while singer Anni-Frid Lyngstad was involved financially in the production and also appeared at many of the premieres around the world." data-img="images/a b c.jpeg">see more</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <img src="https://i.pinimg.com/736x/af/d6/20/afd620d5ed9e2d058f5f2f5b9ce2c843.jpg" alt="The Schuyler Sisters from Hamilton">
+      <div class="content">
+        <h3>The Schuyler Sisters</h3>
+        <p>It's Angelica, Eliza, and Peggy!</p>
+        <a href="#" class="btn see-more" data-title="The Schuyler Sisters" data-desc="Hamilton is a revolutionary story of passion, unstoppable ambition, and the dawn of a new nation. Hamilton is the epic saga that follows the rise of Founding Father Alexander Hamilton as he fights for honor, love, and a legacy that would shape the course of a nation. Based on Ron Chernow’s acclaimed biography and set to a score that blends hip-hop, jazz, R&B, and Broadway, Hamilton has had a profound impact on culture, politics, and education. Hamilton features book, music, and lyrics by Lin-Manuel Miranda, direction by Thomas Kail, choreography by Andy Blankenbuehler, and musical supervision and orchestrations by Alex Lacamoire. In addition to its 11 Tony Awards, it has won Grammy®, Olivier Awards, the Pulitzer Prize for Drama, and an unprecedented special citation from the Kennedy Center Honors" data-img="images/scyhuler.jpeg">see more</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <img src="https://i.pinimg.com/736x/9d/57/1e/9d571e7381d5f3734678ac4f92fcf37c.jpg" alt="Satine">
+      <div class="content">
+        <h3>Satine</h3>
+        <p>Pretty and talented Satine in Moulin Rouge.</p>
+        <a href="#" class="btn see-more" data-title="Female Lead in Moulin its Satine" data-desc="Enter a world of splendor and romance, of eye-popping excess, of glitz, grandeur and glory! A world where Bohemians and aristocrats rub elbows and revel in electrifying enchantment. Pop the champagne and prepare for the spectacular spectacular... Welcome to Moulin Rouge! The Musical. Baz Luhrmann’s revolutionary film comes to life onstage, remixed in a new musical mash-up extravaganza. A theatrical celebration of truth, beauty, freedom and—above all—LOVE, Moulin Rouge! is more than a musical; it is a state of mind. How wonderful life is...at the Moulin Rouge.." data-img="images/satine.jpeg">see more</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <img src="https://i.pinimg.com/736x/90/0a/42/900a421c1e66722a42bd36b33a3048bd.jpg" alt="Christine">
+      <div class="content">
+        <h3>Christine</h3>
+        <p>The Angel of Music comes to Christine.</p>
+        <a href="#" class="btn see-more" data-title="Christine" data-desc="The longest-running show in Broadway history, Andrew Lloyd Webber’s The Phantom of the Opera debuted in 1988, winning seven Tony Awards® including Best Musical. Based on Gaston Leroux’s horror novel, it tells the enticing story of the Phantom, who haunts the stage of the Paris Opera and subsequently falls in love with a beautiful young soprano. Audiences are in for a thrilling night of spectacle and romance, accompanied by Broadway’s most unforgettable score." data-img="images/christine.jpeg">see more</a>
+      </div>
+    </div>
+
+  </div>
+<div class="image-popup" id="image-popup">
+  <div class="popup-box">
+    <span id="popup-close" class="fas fa-times"></span>
+    <img src="" id="popup-img" alt="">
+    <h3 id="popup-title"></h3>
+    <p id="popup-desc"></p>
+  </div>
+</div>
+  </div>
+<script>
+    const seeMoreButtons = document.querySelectorAll('.see-more');
+    const popup = document.getElementById('image-popup');
+    const popupImg = document.getElementById('popup-img');
+    const popupTitle = document.getElementById('popup-title');
+    const popupDesc = document.getElementById('popup-desc');
+    const popupClose = document.getElementById('popup-close');
+
+    seeMoreButtons.forEach(button => {
+      button.addEventListener('click', e => {
+        e.preventDefault();
+        popupImg.src = button.getAttribute('data-img');
+        popupTitle.textContent = button.getAttribute('data-title');
+        popupDesc.textContent = button.getAttribute('data-desc');
+        popup.classList.add('active');
+      });
+    });
+
+    popupClose.addEventListener('click', () => {
+      popup.classList.remove('active');
+    });
+
+    popup.addEventListener('click', e => {
+      if (e.target === popup) popup.classList.remove('active');
+    });
+</script>
+<section>
+</body>
+</html>

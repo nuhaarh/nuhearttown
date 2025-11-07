@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shows & Tickets</title>
+  <style>
+    /* ======== BAGIAN SHOWS ======== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+
+    .Shows {
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .Shows .heading {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .Shows .heading span {
+      background: #ffa500;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .Shows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .Shows-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .Shows-card:hover { transform: translateY(-5px); }
+
+    .Shows-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .Shows-info {
+      padding: 20px;
+    }
+
+    .Shows-info h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .rating { color: #f4b400; margin-bottom: 8px; }
+    .Shows-info p { font-size: 0.9rem; color: #555; min-height: 60px; }
+
+    .btn.book-now {
+      background: #0078ff;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .btn.book-now:hover { background: #005fcc; }
+
+    /* ======== POPUP ======== */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .popup.active { display: flex; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .tickets {
+      width: 550px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: red; }
+
+    /* ======== ISI POPUP TICKETS ======== */
+    .tickets-selector {
+      background: rgb(243, 243, 243);
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .seats {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .status {
+      width: 100%;
+      display: flex;
+      justify-content: space-evenly;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .item::before {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid #777;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .item.available::before { background: #fff; }
+    .item.booked::before { background: #ccc; }
+    .item.selected::before { background: #47a3ff; }
+
+    .all-seats {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .seat {
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .seat.booked { background: #aaa; cursor: not-allowed; }
+    .seat.selected { background: #47a3ff; }
+
+    .screentext { font-size: 14px; margin: 10px 0; }
+
+    .dates, .times {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .dates-item, .time {
+      background: #e9e9e9;
+      padding: 8px 12px;
+      border-radius: 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dates-item.active, .time.active {
+      background: #47a3ff;
+      color: white;
+    }
+
+    .price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: 25px;
+      font-weight: bold;
+    }
+
+    .price button {
+      background: #333;
+      color: white;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ====== tampilan showsnya ====== -->
+  <section class="Shows" id="Shows">
+    <h1 class="heading">
+      <span>S</span>
+      <span>h</span>
+      <span>o</span>
+      <span>w</span>
+      <span>s</span>
+    </h1>
+
+    <div class="Shows-grid">
+      <div class="Shows-card">
+        <img src="https://i.pinimg.com/736x/96/3f/70/963f7058368bfcbdcae2c9f07d1a7315.jpg" alt="The Phantom of The Opera">
+        <div class="Shows-info">
+          <h3>The Phantom Of The Opera</h3>
+          <div class="rating">⭐⭐⭐⭐⭐ <span>(600)</span></div>
+          <p>The Phantom of the Opera is a musical about a disfigured musical genius who lives beneath the Paris Opera House. He becomes obsessed with a young soprano, Christine Daaé, whom he mentors and tutors while terrorizing the opera company to make her a star. The story takes a tragic turn when Christine falls for her childhood friend, Raoul, leading to jealousy and madness.</p>
+          <a href="#" class="btn book-now">Buy Tickets</a>
+        </div>
+      </div>
+
+      <div class="Shows-card">
+        <img src="https://i.pinimg.com/736x/95/67/8c/95678ca22fc7bae9a0d39362d9e4dfbe.jpg" alt="Moulin Rouge">
+        <div class="Shows-info">
+          <h3>Moulin Rouge</h3>
+          <div class="rating">⭐⭐⭐⭐⭐ <span>(492)</span></div>
+          <p>Is a love story about an English writer, Christian, who travels to Paris in 1899 and falls in love with Satine, the star courtesan at the famous cabaret. Their forbidden romance must be kept secret from the wealthy Duke, who plans to finance a new show in exchange for Satine, and the Duke's jealousy threatens the Moulin Rouge and their lives.</p>
+          <a href="#" class="btn book-now">Buy Tickets</a>
+        </div>
+      </div>
+
+      <div class="Shows-card">
+        <img src="https://i.pinimg.com/736x/a9/e6/ab/a9e6ab062424652bcb173416648bd0c8.jpg" alt="Mamma Mia">
+        <div class="Shows-info">
+          <h3>Mamma Mia</h3>
+          <div class="rating">⭐⭐⭐⭐⭐ <span>(500)</span></div>
+          <p>Donna, an independent hotelier in the Greek islands, is preparing for her daughter's wedding with the help of two old friends. Meanwhile Sophie, the spirited bride, has a plan. She secretly invites three men from her mother's past in hope of meeting her real father and having him escort her down the aisle on her big day. threatens the Moulin Rouge and their lives.</p>
+          <a href="#" class="btn book-now">Buy Tickets</a>
+        </div>
+      </div>
+
+      <div class="Shows-card">
+        <img src="https://i.pinimg.com/736x/51/fc/1f/51fc1f2d5f22ed3b2974a065c0b8d0b9.jpg" alt="Hamilton">
+        <div class="Shows-info">
+          <h3>Moulin Rouge</h3>
+          <div class="rating">⭐⭐⭐⭐⭐ <span>(679)</span></div>
+          <p>Hamilton is a musical about the life of American Founding Father Alexander Hamilton, chronicling his journey from an immigrant orphan to a key figure in the American Revolution and the nation's first Treasury Secretary. The story follows his political career, his marriage to Eliza Schuyler, and his complex relationship with rival Aaron Burr, which culminates in a fatal duel. .</p>
+          <a href="#" class="btn book-now">Buy Tickets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== POPUP ======== -->
+  <div class="popup" id="popup-tickets">
+    <div class="tickets">
+      <span class="close-btn" onclick="closeTickets()">&times;</span>
+
+      <div class="tickets-selector">
+        <div class="title">Select Your Seats</div>
+
+        <div class="status">
+          <div class="item available">Available</div>
+          <div class="item booked">Booked</div>
+          <div class="item selected">Selected</div>
+        </div>
+
+        <div class="seats">
+          <div class="all-seats" id="seat-container"></div>
+        </div>
+
+        <div class="screentext">Stage</div>
+
+        <div class="dates">
+          <div class="dates-item active" onclick="selectDate(this)">Fri, 12 Dec</div>
+          <div class="dates-item" onclick="selectDate(this)">Sat, 13 Dec</div>
+          <div class="dates-item" onclick="selectDate(this)">Sun, 14 Dec</div>
+        </div>
+
+        <div class="times">
+          <div class="time active" onclick="selectTime(this)">11:00</div>
+          <div class="time" onclick="selectTime(this)">13:30</div>
+          <div class="time" onclick="selectTime(this)">15:15</div>
+          <div class="time" onclick="selectTime(this)">18:00</div>
+        </div>
+
+        <div class="price">
+          <div><span class="count">0</span> Tickets</div>
+          <div>Total: $<span class="amount">0</span></div>
+          <button>Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==== POPUP OPEN & CLOSE ====
+    document.querySelectorAll(".book-now").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        document.getElementById("popup-tickets").classList.add("active");
+      });
+    });
+    function closeTickets() {
+      document.getElementById("popup-tickets").classList.remove("active");
+    }
+
+    // ==== GENERATE SEATS ====
+    const seatContainer = document.getElementById("seat-container");
+    const totalSeats = 100;
+    let selectedCount = 0;
+    let ticketPrice = 180;
+
+    for (let i = 1; i <= totalSeats; i++) {
+      const seat = document.createElement("div");
+      seat.classList.add("seat");
+
+      // buat random kursi yang sudah booked
+      if (Math.random() < 0.2) seat.classList.add("booked");
+
+      seat.addEventListener("click", () => {
+        if (seat.classList.contains("booked")) return;
+
+        seat.classList.toggle("selected");
+
+        selectedCount = document.querySelectorAll(".seat.selected").length;
+        document.querySelector(".count").textContent = selectedCount;
+        document.querySelector(".amount").textContent = selectedCount * ticketPrice;
+      });
+
+      seatContainer.appendChild(seat);
+    }
+
+    // ==== PILIH TANGGAL & JAM ====
+    function selectDate(el) {
+      document.querySelectorAll(".dates-item").forEach(d => d.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function selectTime(el) {
+      document.querySelectorAll(".time").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
+✨ Fit
